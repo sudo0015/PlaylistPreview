@@ -258,10 +258,10 @@ if ($regsvrExitCode -ne 0) {
 $registeredNow = Get-RegisteredHandlerPath
 Write-Host ''
 Write-Host "  InprocServer32 : $registeredNow"
-Write-Host "  Registered for : .cue, .m3u8 (machine wide)"
+Write-Host "  Registered for : .cue, .m3u, .m3u8 (machine wide)"
 Write-Host '  Low IL opt-out : DisableLowILProcessIsolation = 1'
 Write-Host ''
-Write-Host '  Select a .cue or .m3u8 file in Explorer and press Alt+P.'
+Write-Host '  Select a .cue, .m3u or .m3u8 file in Explorer and press Alt+P.'
 Write-Host "  Undo with: powershell -File `"$PSScriptRoot\install.ps1`" -Uninstall"
 Write-Host ''
 

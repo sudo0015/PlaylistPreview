@@ -94,7 +94,7 @@ namespace PlaylistPreviewUI
             return;
         }
 
-        if (kind == PlaylistKind::M3u8)
+        if ((kind == PlaylistKind::M3u) || (kind == PlaylistKind::M3u8))
         {
             if (line.front() != L'#')
             {

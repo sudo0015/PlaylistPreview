@@ -328,10 +328,14 @@ namespace
         return document;
     }
 
-    PlaylistDocument ParseM3u8(std::vector<std::wstring_view> const& lines)
+    // M3U and M3U8 share the extended M3U grammar.  The kind only records
+    // which format should be shown to the user.
+    PlaylistDocument ParseM3uFamily(
+        std::vector<std::wstring_view> const& lines,
+        PlaylistKind kind)
     {
         PlaylistDocument document;
-        document.Kind = PlaylistKind::M3u8;
+        document.Kind = kind;
 
         double pendingDuration = -1.0;
         std::wstring pendingTitle;
@@ -416,6 +420,7 @@ namespace PlaylistPreviewUI
         switch (kind)
         {
         case PlaylistKind::Cue: return L"CUE";
+        case PlaylistKind::M3u: return L"M3U";
         case PlaylistKind::M3u8: return L"M3U8";
         default: return L"";
         }
@@ -448,8 +453,14 @@ namespace PlaylistPreviewUI
     PlaylistDocument ParsePlaylist(std::wstring const& displayName, std::wstring const& text)
     {
         const std::vector<std::wstring_view> lines = SplitLines(text);
+        // A #EXTM3U header identifies the syntax, but not whether the file is
+        // M3U or M3U8.  Use the extension for the displayed format and keep
+        // the previous M3U8 default for unnamed/unknown extensions.
+        const PlaylistKind m3uKind =
+            EndsWith(displayName, L".m3u") ? PlaylistKind::M3u : PlaylistKind::M3u8;
 
-        // Content wins over the extension: plenty of .m3u files are really M3U8.
+        // A header identifies the M3U family even without a recognised
+        // extension.  The extension still determines the displayed variant.
         for (const std::wstring_view line : lines)
         {
             const std::wstring_view trimmed = Trim(line);
@@ -460,7 +471,7 @@ namespace PlaylistPreviewUI
 
             if ((trimmed.size() >= 7) && (::_wcsnicmp(trimmed.data(), L"#EXTM3U", 7) == 0))
             {
-                return ParseM3u8(lines);
+                return ParseM3uFamily(lines, m3uKind);
             }
             break;
         }
@@ -488,7 +499,7 @@ namespace PlaylistPreviewUI
 
         if (EndsWith(displayName, L".m3u8") || EndsWith(displayName, L".m3u"))
         {
-            return ParseM3u8(lines);
+            return ParseM3uFamily(lines, m3uKind);
         }
 
         return PlaylistDocument{};

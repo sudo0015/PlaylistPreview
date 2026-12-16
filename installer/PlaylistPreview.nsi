@@ -405,6 +405,7 @@ Section "Uninstall"
   ; never leave a dangling handler registration behind.
   DeleteRegKey HKLM "SOFTWARE\Classes\CLSID\${APP_CLSID}"
   DeleteRegKey HKLM "SOFTWARE\Classes\.cue\shellex\${PREVIEW_IID}"
+  DeleteRegKey HKLM "SOFTWARE\Classes\.m3u\shellex\${PREVIEW_IID}"
   DeleteRegKey HKLM "SOFTWARE\Classes\.m3u8\shellex\${PREVIEW_IID}"
   DeleteRegValue HKLM "SOFTWARE\Microsoft\Windows\CurrentVersion\PreviewHandlers" "${APP_CLSID}"
 
@@ -412,6 +413,7 @@ Section "Uninstall"
   ; elevation (development); clean that up too, plus the "last view" preference.
   DeleteRegKey HKCU "SOFTWARE\Classes\CLSID\${APP_CLSID}"
   DeleteRegKey HKCU "SOFTWARE\Classes\.cue\shellex\${PREVIEW_IID}"
+  DeleteRegKey HKCU "SOFTWARE\Classes\.m3u\shellex\${PREVIEW_IID}"
   DeleteRegKey HKCU "SOFTWARE\Classes\.m3u8\shellex\${PREVIEW_IID}"
   DeleteRegKey HKCU "Software\PlaylistPreview"
 

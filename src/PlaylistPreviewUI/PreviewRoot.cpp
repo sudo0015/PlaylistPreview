@@ -475,7 +475,7 @@ namespace
     }
 
     // Second line, right part: the track's own performer, otherwise the album
-    // artist (CUE's top-level PERFORMER / M3U8's #EXTART).  Nothing else is
+    // artist (CUE's top-level PERFORMER / M3U family's #EXTART).  Nothing else is
     // invented -- a track with neither shows just its duration.
     std::wstring TrackPerformer(PlaylistDocument const& document, PlaylistTrack const& track)
     {
